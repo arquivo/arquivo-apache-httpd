@@ -4,7 +4,7 @@
 #
 # The base image is pinned by digest, on both stages (Dependabot only updates FROM lines
 # and proposes the version/digest bumps).
-FROM httpd:2.4.72-trixie@sha256:543c39317cef5a4b81b145fb549cd3eed16b8e1d9cba86b168a5e870cb72b8af AS build
+FROM httpd:2.4.72-trixie@sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc AS build
 
 ARG MOD_QOS_VERSION=11.81
 ARG MOD_QOS_SHA256=99c52bb6fbdf5739dcedf65008b462454869beb0a4daa729ff86d1d3349d78a3
@@ -45,7 +45,7 @@ RUN curl -fsSLo mod_maxminddb.tar.gz "https://github.com/maxmind/mod_maxminddb/r
     && install -m 755 .libs/mod_maxminddb.so /build/mod_maxminddb.so
 
 
-FROM httpd:2.4.72-trixie@sha256:543c39317cef5a4b81b145fb549cd3eed16b8e1d9cba86b168a5e870cb72b8af
+FROM httpd:2.4.72-trixie@sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc
 
 # libmaxminddb0 is required by mod_maxminddb (libcrypto, used by mod_qos, is already present).
 # python3-minimal runs the url_escape.py RewriteMap program of the Arquivo.pt configuration.
